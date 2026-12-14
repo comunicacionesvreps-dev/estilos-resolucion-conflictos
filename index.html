@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Reconociendo mi estilo para resolver conflictos</title>
+<meta name="claude:search" content="Cuestionario de cinco situaciones con cinco opciones cada una para que el usuario identifique su estilo de resolución de conflictos según el modelo de Thomas y Kilmann. Al final muestra cuántas veces eligió cada estilo con una barra de cuadros, una descripción del estilo predominante y una pregunta de reflexión. Tarjetas blancas sobre gris con acento rojo, pensado para incrustarse en Genially.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mulish:wght@400;600;700;800&display=swap">
+<style>
+/* VOICE: cercana y clara, como el resto del aplicativo Ruta de Empleabilidad
+   IDEA: un cuestionario de situaciones que se responde una a una, sin respuestas correctas
+   PICTURE: la propia ficha de preguntas; al final, una barra de cuadros por estilo
+   COLOUR and TYPE: estilo de la Ruta (Mulish, gris #ebebeb, tarjetas blancas, rojo Univalle #d0202e)
+   LAYOUT: una sola columna tipo app, pensada para incrustarse en Genially */
+:root{
+  --bg:#ebebeb; --surface:#ffffff; --surface-2:#f3f1ee; --line:rgba(44,38,32,.16);
+  --fg:#2c2620; --muted:#6b6155; --accent:#d0202e; --accent-dark:#a8141f; --accent-ink:#ffffff; --accent-soft:#f6dfe0;
+  --navy:#1f2a44; --navy-ink:#ffffff; --sun:#f5b82e;
+  --f:"Mulish", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; --r:12px;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#12171d; --surface:#1b222b; --surface-2:#242d38; --line:#33404e;
+  --fg:#e8edf2; --muted:#9aa7b5; --accent:#f07a82; --accent-dark:#e0606a; --accent-ink:#1a0d0f; --accent-soft:#3a2026;
+  --navy:#26344f; --navy-ink:#ffffff; color-scheme:dark;
+}}
+:root[data-theme="dark"]{
+  --bg:#12171d; --surface:#1b222b; --surface-2:#242d38; --line:#33404e;
+  --fg:#e8edf2; --muted:#9aa7b5; --accent:#f07a82; --accent-dark:#e0606a; --accent-ink:#1a0d0f; --accent-soft:#3a2026;
+  --navy:#26344f; --navy-ink:#ffffff; color-scheme:dark;
+}
+:root[data-theme="light"]{color-scheme:light}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 var(--f);overflow-x:clip;padding:16px 16px 32px}
+.wrap{display:flex;flex-direction:column;gap:16px}
+h1,h2,h3{margin:0;line-height:1.2;text-wrap:balance}
+h1{font-size:1.75rem;font-weight:700}
+h2{font-size:1.35rem;font-weight:700}
+h3{font-size:1rem;font-weight:700}
+p{margin:0}
+.muted{color:var(--muted)}
+.eyebrow{font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);font-weight:700}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:clamp(18px,4vw,28px);display:flex;flex-direction:column;gap:16px}
+button{font:inherit}
+.btn{border:1px solid var(--accent);border-radius:999px;padding:11px 22px;min-height:44px;font-weight:700;cursor:pointer;background:var(--accent);color:var(--accent-ink)}
+.btn:hover:not(:disabled){background:var(--accent-dark);border-color:var(--accent-dark)}
+.btn.ghost{background:transparent;color:var(--accent)}
+.btn.ghost:hover:not(:disabled){background:var(--accent-soft)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.between{justify-content:space-between}
+.tag{display:inline-block;align-self:flex-start;border-radius:999px;padding:4px 14px;font-weight:800;font-size:.9rem;background:var(--navy);color:var(--navy-ink)}
+@media (prefers-reduced-motion:no-preference){.panel{animation:in .25s ease-out}@keyframes in{from{opacity:.6;transform:translateY(4px)}to{opacity:1;transform:none}}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header style="display:flex;flex-direction:column;gap:6px">
+    <span class="eyebrow">Los conflictos: cómo resolverlos</span>
+    <h1>Reconociendo mi estilo para resolver conflictos</h1>
+  </header>
+  <main id="view" aria-live="polite" style="display:flex;flex-direction:column;gap:18px"></main>
+</div>
+
+<style>
+.prog{display:flex;flex-direction:column;gap:8px}
+.prog .track{height:8px;border-radius:4px;background:var(--surface-2);overflow:hidden}
+.prog .fill{height:100%;background:var(--accent);border-radius:4px;transition:width .3s ease}
+.prog span{font-size:.85rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.ctx{background:var(--surface-2);border-radius:10px;padding:12px 14px}
+.stmt{font-size:1.35rem;font-weight:700;line-height:1.3}
+.opts{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.opt{width:100%;display:flex;gap:12px;align-items:flex-start;text-align:left;border:1px solid var(--line);background:var(--bg);color:var(--fg);border-radius:12px;padding:12px 14px;cursor:pointer;min-height:44px}
+.opt .n{flex:none;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-weight:800;border:2px solid var(--accent);color:var(--accent);background:var(--surface)}
+.opt span:last-child{padding-top:4px}
+.opt:hover{border-color:var(--accent)}
+.opt[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft)}
+.opt[aria-pressed="true"] .n{background:var(--accent);color:var(--accent-ink)}
+</style>
+
+<style>
+.styles{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.st{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr) auto;gap:14px;align-items:center;border-radius:10px;padding:10px 12px;background:var(--surface-2)}
+.st.top{background:var(--accent-soft);outline:2px solid var(--accent)}
+.st .lab{font-weight:800;line-height:1.25}
+.st .lab small{display:block;font-weight:600;font-size:.8rem;color:var(--muted)}
+.sq{display:flex;gap:6px}
+.sq i{width:clamp(18px,4.5vw,28px);aspect-ratio:1;border-radius:5px;border:2px solid var(--accent);background:transparent}
+.sq i.on{background:var(--accent)}
+.st .num{font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--accent)}
+.desc{display:flex;flex-direction:column;gap:10px}
+.card{background:var(--surface-2);border-radius:10px;padding:14px 16px;display:flex;flex-direction:column;gap:6px}
+.card strong{color:var(--accent)}
+.rule{border-radius:10px;background:var(--navy);color:var(--navy-ink);padding:16px 18px;display:flex;flex-direction:column;gap:8px}
+.rule h3{color:var(--sun)}
+.rule p{font-size:1.1rem;line-height:1.45}
+@media (max-width:520px){
+  .st{grid-template-columns:minmax(0,1fr) auto}
+  .st .sq{grid-column:1 / -1;order:3}
+}
+</style>
+
+<script>
+{
+const ST={
+ comp:{n:"Competitivo",a:"Prioriza los propios intereses sobre los de la otra persona",
+   d:"Defiendes tu posición y priorizas tus propios intereses o lo que consideras correcto. Es útil cuando hay que decidir rápido o proteger algo importante, pero si lo usas siempre puede desgastar tus relaciones."},
+ cola:{n:"Colaborativo",a:"Busca satisfacer los propios intereses y los de la otra persona",
+   d:"Buscas soluciones que respondan a las necesidades de todas las partes. Exige tiempo, escucha y disposición, pero suele fortalecer la confianza y generar acuerdos duraderos."},
+ punt:{n:"El punto medio",a:"Satisface en parte los propios intereses y en parte los de la otra persona",
+   d:"Buscas un acuerdo rápido en el que cada parte cede algo. Funciona cuando el tiempo apremia o las posiciones están equilibradas, aunque a veces nadie queda del todo satisfecho."},
+ evas:{n:"Evasivo",a:"No atiende ni los propios intereses ni los de la otra persona",
+   d:"Prefieres aplazar o evitar el conflicto. Puede servir cuando el tema es menor o cuando necesitas calmarte antes de hablar, pero si se vuelve un hábito, los problemas tienden a crecer."},
+ acom:{n:"Acomodativo",a:"Prioriza los intereses de la otra persona sobre los propios",
+   d:"Priorizas las necesidades de la otra persona y cedes para cuidar la relación. Es valioso cuando la relación importa más que el tema, pero si lo haces siempre puedes descuidar tus propias necesidades."}
+};
+const ORDER=["comp","cola","punt","evas","acom"];
+const Q=[
+ {q:"Faltan tres días para entregar el proyecto final de una materia y uno de tus compañeros de grupo no ha entregado su parte. ¿Qué haces?",
+  o:[["Le dices que, si mañana no entrega su parte, informarás al docente y no incluirás su nombre en el trabajo.","comp"],
+     ["Haces su parte tú mismo para que el grupo no se perjudique.","acom"],
+     ["Lo llamas para entender qué le está pasando y, entre todos, deciden qué plan seguir para cumplir con la entrega.","cola"],
+     ["Le pides que avance lo máximo posible con sus tareas y que el resto se reparta entre el grupo.","punt"],
+     ["No dices nada y esperas que alguien más del grupo se encargue.","evas"]]},
+ {q:"Entregaste un trabajo que cumple con lo acordado, pero el cliente pide cambios que no estaban incluidos. ¿Qué haces?",
+  o:[["Te reúnes con él para entender qué necesita realmente y acuerdan una solución que funcione para ambos.","cola"],
+     ["Le recuerdas lo pactado y le dices que todos los cambios tienen un costo adicional.","comp"],
+     ["Cobras algunos cambios y otros los haces sin costo.","punt"],
+     ["Demoras la respuesta, esperando que el cliente desista.","evas"],
+     ["Haces todos los cambios sin cobrar; quieres que quede satisfecho.","acom"]]},
+ {q:"Tienes un emprendimiento con un amigo. Llegan las primeras ganancias: tú quieres reinvertirlas y él quiere repartirlas. Cada uno tiene motivos válidos. ¿Qué haces?",
+  o:[["Aceptas repartirlas; no quieres que el dinero afecte la amistad.","acom"],
+     ["Insistes en reinvertir hasta que acepte; estás seguro de que es lo mejor para el negocio.","comp"],
+     ["Cambias de tema cada vez que él lo menciona.","evas"],
+     ["Se sientan a revisar las cuentas y las metas del negocio para definir juntos un plan que responda a lo que ambos necesitan.","cola"],
+     ["Propones reinvertir la mitad y repartir la otra mitad.","punt"]]},
+ {q:"En una entrevista grupal, otro candidato interrumpe constantemente y no deja hablar a los demás. ¿Qué haces?",
+  o:[["Le propones al grupo que cada intervención tenga una duración específica.","punt"],
+     ["Invitas al grupo, incluido él, a escuchar todas las ideas para construir juntos la mejor solución al caso.","cola"],
+     ["Dejas que él lidere; no quieres parecer conflictivo frente a los evaluadores.","acom"],
+     ["Te quedas en silencio el resto de la actividad.","evas"],
+     ["Lo interrumpes y le dices que los demás también tienen derecho a hablar.","comp"]]},
+ {q:"Tú y un compañero quieren tomar vacaciones la misma semana, pero solo uno de los dos puede hacerlo. ¿Qué haces?",
+  o:[["No hablas del tema y esperas a ver qué decide el jefe.","evas"],
+     ["Conversan sobre por qué esa fecha es importante para cada uno y buscan una solución que les sirva a los dos.","cola"],
+     ["Le cedes la semana; ya encontrarás otra fecha.","acom"],
+     ["Le pides la semana al jefe antes de que lo haga tu compañero.","comp"],
+     ["Sugieres que cada uno tome la mitad de esa semana.","punt"]]}
+];
+const L="ABCDE";
+let st={i:0,pick:Array(Q.length).fill(null),end:false};
+const view=document.getElementById("view");
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const up=()=>window.scrollTo({top:0,behavior:"smooth"});
+
+function qView(){
+  const q=Q[st.i],p=st.pick[st.i],answered=st.pick.filter(x=>x!==null).length;
+  view.innerHTML=`<section class="panel">
+    <div class="prog"><span>Situación ${st.i+1} de ${Q.length}</span><div class="track"><div class="fill" style="width:${answered/Q.length*100}%"></div></div></div>
+    <span class="tag">Situación ${st.i+1}</span>
+    <p class="stmt">${esc(q.q)}</p>
+    <ul class="opts">${q.o.map((o,k)=>`<li><button class="opt" type="button" data-k="${k}" aria-pressed="${p===k}"><span class="n">${L[k]}</span><span>${esc(o[0])}</span></button></li>`).join("")}</ul>
+    <div class="row between">
+      ${st.i>0?`<button class="btn ghost" type="button" id="back">Anterior</button>`:"<span></span>"}
+      <button class="btn" type="button" id="next" ${p===null?"disabled":""}>${st.i<Q.length-1?"Siguiente":"Ver mis resultados"}</button>
+    </div>
+  </section>`;
+  view.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{st.pick[st.i]=+b.dataset.k;qView();const n=document.getElementById("next");n&&n.focus({preventScroll:true})});
+  const bk=document.getElementById("back");if(bk)bk.onclick=()=>{st.i--;render();up()};
+  document.getElementById("next").onclick=()=>{if(st.pick[st.i]===null)return;if(st.i<Q.length-1)st.i++;else st.end=true;render();up()};
+}
+
+function endView(){
+  const c=Object.fromEntries(ORDER.map(k=>[k,0]));
+  st.pick.forEach((p,k)=>{c[Q[k].o[p][1]]++});
+  const max=Math.max(...ORDER.map(k=>c[k])),top=ORDER.filter(k=>c[k]===max);
+  const many=top.length>1;
+  const names=top.map(k=>ST[k].n);
+  const list=names.length>1?names.slice(0,-1).join(", ")+" y "+names[names.length-1]:names[0];
+  const head=many
+    ?`En tus respuestas hay un empate entre los estilos <b>${esc(list)}</b>. Esto puede indicar que ajustas tu forma de actuar según la situación.`
+    :`El estilo que más elegiste fue <b>${esc(list)}</b>.`;
+  view.innerHTML=`<section class="panel">
+    <span class="eyebrow">Tus resultados</span>
+    <h2>Así respondiste</h2>
+    <p>Esta es la cantidad de veces que elegiste cada uno de los cinco estilos de resolución de conflictos propuestos por Thomas y Kilmann.</p>
+    <ul class="styles">${ORDER.map(k=>`<li class="st ${c[k]===max?"top":""}">
+      <span class="lab">${esc(ST[k].n)}<small>${esc(ST[k].a)}</small></span>
+      <span class="sq" role="img" aria-label="${c[k]} de ${Q.length}">${Array.from({length:Q.length},(_,j)=>`<i class="${j<c[k]?"on":""}"></i>`).join("")}</span>
+      <span class="num">${c[k]} de ${Q.length}</span></li>`).join("")}</ul>
+  </section>
+  <section class="panel">
+    <h2>${many?"Tus estilos predominantes":"Tu estilo predominante"}</h2>
+    <p>${head}</p>
+    <div class="desc">${top.map(k=>`<div class="card"><strong>${esc(ST[k].n)}</strong><p>${esc(ST[k].d)}</p></div>`).join("")}</div>
+    <p>Ningún estilo es bueno o malo en sí mismo: cada uno puede ser útil según la situación, la importancia del tema y la relación con la otra persona.${many?"":" Lo importante es reconocer cuál usas con más frecuencia y si te está ayudando a resolver los conflictos o no."}</p>
+    <div class="rule"><h3>Para reflexionar</h3><p>Piensa en un conflicto reciente de tu vida académica o laboral. ¿Qué estilo usaste? ¿Te ayudó a resolverlo o habría funcionado mejor otro?</p></div>
+    <div class="row"><button class="btn ghost" type="button" id="again">Volver a empezar</button></div>
+  </section>`;
+  document.getElementById("again").onclick=()=>{st={i:0,pick:Array(Q.length).fill(null),end:false};render();up()};
+}
+
+function render(){st.end?endView():qView()}
+render();
+}
+</script>
+</body>
+</html>
